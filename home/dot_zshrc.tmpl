@@ -2,6 +2,8 @@
 
 [[ $TERM == "dumb" ]] && unsetopt zle && PS1='$ ' && return
 
+typeset -U path PATH  # drop duplicate entries
+
 source $HOME/.profile
 source $HOME/.aliases
 
