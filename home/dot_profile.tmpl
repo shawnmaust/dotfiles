@@ -8,11 +8,6 @@ export LANG=en_US.UTF-8
 if [[ -d $HOME/pco-box ]]; then
   source $HOME/pco-box/env.sh
 fi
-
-# pco
-if [[ -d $HOME/Code/pco ]]; then
-  eval "$($HOME/Code/pco/bin/pco init -)"
-fi
 {{ end }}
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 

@@ -60,6 +60,11 @@ export PATH="$HOME/.local/bin:$PATH"
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 {{ if eq .machine "work" }}
+# pco2 (pre-installed on work laptops); its completions need compinit first
+if command -v pco &> /dev/null; then
+  eval "$(pco init -)"
+fi
+
 # cloud-agent shell completion
 command -v cloud-agent >/dev/null 2>&1 && eval "$(cloud-agent completion print zsh)"
 {{ end }}
