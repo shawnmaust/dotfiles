@@ -1,3 +1,3 @@
 # Shawn's Dot Files
 
-Customized config files. Installation script based on https://github.com/joshtronic/dotfiles.
+Managed with [chezmoi](https://chezmoi.io). Setting up a new Mac: see [SETUP.md](SETUP.md).
