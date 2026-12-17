@@ -2,10 +2,8 @@
 
 [[ $TERM == "dumb" ]] && unsetopt zle && PS1='$ ' && return
 
-export DOTFILES=$HOME/dotfiles
-
-source $DOTFILES/profile
-source $DOTFILES/aliases
+source $HOME/.profile
+source $HOME/.aliases
 
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=10000
