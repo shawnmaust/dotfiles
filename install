@@ -3,22 +3,14 @@
 if [ -z "$HOME" ]; then echo "Seems you're \$HOMEless :("; exit 1; fi
 
 DOTFILES=$HOME/dotfiles
-DOTLOCAL=$HOME/.local/share/dotfiles
-GITCLONE="git clone --depth=1"
 
 # Remove existing files
 
 rm -rf \
-  "$DOTLOCAL" \
   "$HOME/.gitconfig" \
   "$HOME/.gitignore" \
   "$HOME/.profile" \
   "$HOME/.zshrc"
-
-# Create folders
-
-mkdir -p \
-  "$DOTLOCAL"
 
 # Symlink files
 
@@ -26,17 +18,6 @@ ln -s "$DOTFILES/gitconfig" "$HOME/.gitconfig"
 ln -s "$DOTFILES/gitignore" "$HOME/.gitignore"
 ln -s "$DOTFILES/profile" "$HOME/.profile"
 ln -s "$DOTFILES/zshrc" "$HOME/.zshrc"
-
-# Install zsh plugins
-
-ZSHPLUGS=(
-  "zsh-syntax-highlighting"
-)
-
-for INDEX in ${!ZSHPLUGS[*]}; do
-  ZSHPLUG="${ZSHPLUGS[$INDEX]}"
-  $GITCLONE "https://github.com/zsh-users/$ZSHPLUG.git" "$DOTLOCAL/$ZSHPLUG"
-done
 
 rm -f "${HOME}/.zcompdump*"
 

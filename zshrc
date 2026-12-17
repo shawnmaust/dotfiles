@@ -3,12 +3,9 @@
 [[ $TERM == "dumb" ]] && unsetopt zle && PS1='$ ' && return
 
 export DOTFILES=$HOME/dotfiles
-export INCLUDES=$HOME/.local/share/dotfiles
 
 source $DOTFILES/profile
 source $DOTFILES/aliases
-
-source $INCLUDES/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=10000
@@ -65,3 +62,6 @@ if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)
 
 # cloud-agent shell completion
 command -v cloud-agent >/dev/null 2>&1 && eval "$(cloud-agent completion print zsh)"
+
+# Must be sourced last
+source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
