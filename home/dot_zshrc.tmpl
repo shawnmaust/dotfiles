@@ -43,10 +43,12 @@ bindkey '^e' end-of-line
 source <(fzf --zsh)
 
 git_prompt() {
-  BRANCH=$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/*\(.*\)/\1/')
+  local branch=$(git branch --show-current 2> /dev/null)
+  # Detached HEAD has no branch name; show the commit instead
+  [[ -z $branch ]] && branch=$(git rev-parse --short HEAD 2> /dev/null)
 
-  if [ ! -z $BRANCH ]; then
-    echo -n "%F{yellow}$BRANCH"
+  if [[ -n $branch ]]; then
+    echo -n "%F{yellow} $branch"
 
     if [ ! -z "$(git status --short)" ]; then
       echo " %F{red}✗"
