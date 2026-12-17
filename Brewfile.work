@@ -12,7 +12,6 @@ brew "protobuf"
 npm "@planningcenter/add-ons-cli"
 
 # Apps
-cask "cleanshot"
 cask "figma"
 cask "firefox" # cross-browser testing
 cask "fork"

@@ -19,7 +19,7 @@
 
 - Sign in to the App Store app. `mas` can't sign in, so App Store apps fail
   without it.
-- Work: install SentinelOne and NordLayer through Iru Self Service.
+- Work: install NordLayer and CleanShot X through Iru Self Service.
 
 ## 3. Bootstrap
 
@@ -49,8 +49,8 @@ Optionally switch this repo to SSH:
 
 ## 5. Install by hand
 
-- Setapp apps: Bartender, CleanMyMac, Paste, TablePlus, Dash, Clariti,
-  Session, In Your Face.
+- Setapp apps: Bartender, CleanMyMac, Paste, TablePlus, Dash, Session,
+  In Your Face.
 - Work: `cloud-agent` (clone its repo, `make install`).
 
 ## 6. Copy in
