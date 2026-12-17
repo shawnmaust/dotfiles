@@ -1,0 +1,4 @@
+worktree-path = "{{ repo_path }}/../{{ repo }}-{{ branch | sanitize }}"
+skip-commit-generation-prompt = true
+
+[projects]
