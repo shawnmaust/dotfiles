@@ -1,0 +1,7 @@
+{{ if stat (joinPath .chezmoi.homeDir ".colima/ssh_config") -}}
+Include ~/.colima/ssh_config
+
+{{ end -}}
+# 1Password SSH agent (Settings → Developer)
+Host *
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"

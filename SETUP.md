@@ -39,7 +39,8 @@ Re-running `chezmoi apply` is safe.
 
 ## 4. Sign in
 
-1. 1Password (turn on its SSH agent, add the key to GitHub).
+1. 1Password: Settings → Developer → "Use the SSH agent". The `GitHub SSH`
+   key syncs from your vault and is already on GitHub.
 2. `gh auth login`
 3. Chrome, Slack, and the rest.
 
