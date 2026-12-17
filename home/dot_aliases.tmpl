@@ -24,11 +24,11 @@ alias vim='nvim'
 # Worktrunk
 alias wts='wt switch'
 alias wtc='wt switch --create'
-
+{{ if eq .machine "work" }}
 alias nuke="bundle && rm -rf tmp/cache && rm -rf ./node_modules; rm -rf .yalc; rm yalc.lock; rm -rf public/packs/ && rm -rf public/assets/ && yarn && box restart-app; yarn build:css; yarn start"
 
 # Products
 alias people='cd ~/Code/people'
-
+{{ end }}
 # Pretty print $PATH in precedence order
 alias path='echo $PATH | tr -s ":" "\n" | awk "{print NR \": \" \$0}"'

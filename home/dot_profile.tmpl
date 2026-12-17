@@ -3,8 +3,8 @@ export CLICOLOR=1
 export EDITOR=nvim
 export KEYTIMEOUT=1
 export LANG=en_US.UTF-8
-
-# pco-box
+{{ if eq .machine "work" }}
+# pco-box: must load before Homebrew and direnv (pco-box README, Dotfiles)
 if [[ -d $HOME/pco-box ]]; then
   source $HOME/pco-box/env.sh
 fi
@@ -13,7 +13,7 @@ fi
 if [[ -d $HOME/Code/pco ]]; then
   eval "$($HOME/Code/pco/bin/pco init -)"
 fi
-
+{{ end }}
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 
 # homebrew

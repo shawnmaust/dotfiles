@@ -1,3 +1,7 @@
+[user]
+  name = shawnmaust
+  email = {{ .email }}
+
 [include]
   path = ~/.gitconfig.local
 
@@ -83,13 +87,14 @@
 [rebase]
   autosquash = true
   autoStash = true
-
+{{ if eq .machine "work" }}
+# pco-box stores its data dump in LFS
 [filter "lfs"]
   clean = git-lfs clean -- %f
   smudge = git-lfs smudge -- %f
   process = git-lfs filter-process
   required = true
-
+{{ end }}
 [tag]
   sort = version:refname
 

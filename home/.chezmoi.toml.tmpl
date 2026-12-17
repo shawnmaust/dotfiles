@@ -1,0 +1,7 @@
+{{- $machine := promptChoiceOnce . "machine" "Machine type" (list "work" "personal") -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[data]
+  machine = {{ $machine | quote }}
+  email = {{ $email | quote }}
