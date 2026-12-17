@@ -38,7 +38,9 @@ setopt share_history
 bindkey -v # vim bindings
 bindkey '^a' beginning-of-line
 bindkey '^e' end-of-line
-bindkey '^R' history-incremental-search-backward
+
+# Fuzzy Ctrl-R history, Ctrl-T files; after bindkey -v so it isn't reset
+source <(fzf --zsh)
 
 git_prompt() {
   BRANCH=$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/*\(.*\)/\1/')
