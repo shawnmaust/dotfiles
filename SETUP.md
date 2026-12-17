@@ -81,7 +81,6 @@ Open a new terminal and confirm it starts without errors.
 
 - Check whether the mobile tooling in `Brewfile.work` (Android, Java,
   CocoaPods, Xcode) is still needed.
-- pco-box tab completion: `source ~/pco-box/bin/complete.zsh`
 - Consider managing `~/.claude` with chezmoi.
 
 ## Day to day

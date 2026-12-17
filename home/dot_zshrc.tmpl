@@ -65,6 +65,8 @@ if command -v pco &> /dev/null; then
   eval "$(pco init -)"
 fi
 
+[[ -f $HOME/pco-box/bin/complete.zsh ]] && source $HOME/pco-box/bin/complete.zsh
+
 # cloud-agent shell completion
 command -v cloud-agent >/dev/null 2>&1 && eval "$(cloud-agent completion print zsh)"
 {{ end }}
