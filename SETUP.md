@@ -10,6 +10,8 @@
     match if repos live at the same paths on the new Mac.
 - Copy `~/.profile.local` (untracked per-machine env vars).
 - Raycast: Settings → Advanced → Export.
+- Work, optional: `box export-data-dump --dump-name <name>` to keep local data.
+  Note the dump name it prints.
 - Don't run a full `chezmoi apply` on the old Mac; it would run `brew bundle`
   against apps installed outside Homebrew. Use `chezmoi apply --exclude scripts`.
 
@@ -67,6 +69,12 @@ Optionally switch this repo to SSH:
    box install
    ```
    `box install` asks for your password and edits `/etc/hosts`.
+3. Trust each app's `.envrc`:
+   ```sh
+   ls ~/Code/*/.envrc | xargs -n 1 direnv allow
+   ```
+4. Optional, if you exported data in step 1:
+   `box reload-data --dump-name <printed name> --confirm`
 
 ## 8. Check
 
