@@ -18,7 +18,6 @@ export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 
 # homebrew
 if [[ -e "/opt/homebrew/bin/brew" ]]; then
-  export PATH="/opt/homebrew/bin:$PATH"
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
