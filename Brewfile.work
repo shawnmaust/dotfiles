@@ -1,0 +1,33 @@
+# Work machine only
+
+# CLI
+brew "git-lfs" # pco-box data dump
+
+# Libraries for Rails app gems
+brew "libphonenumber"
+brew "libpq"
+brew "openssl@3"
+brew "protobuf"
+
+npm "@planningcenter/add-ons-cli"
+
+# Apps
+cask "cleanshot"
+cask "figma"
+cask "firefox" # cross-browser testing
+cask "fork"
+cask "herdr-app"
+cask "linear"
+cask "notion"
+cask "setapp"
+cask "slack"
+cask "tuple"
+cask "wispr-flow"
+cask "zoom"
+
+# Mobile tooling (check whether still needed)
+brew "cocoapods"
+cask "android-commandlinetools"
+cask "android-studio"
+cask "temurin@21"
+mas "Xcode", id: 497799835

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Reruns whenever a Brewfile changes:
+# Brewfile {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
+# Brewfile.{{ .machine }} {{ include (joinPath .chezmoi.workingTree (printf "Brewfile.%s" .machine)) | sha256sum }}
+
+# Failures (e.g. App Store not signed in) are reported but don't stop chezmoi apply.
+cd {{ .chezmoi.workingTree | quote }} || exit 1
+brew bundle --file=Brewfile || echo "brew bundle: some common entries failed"
+brew bundle --file=Brewfile.{{ .machine }} || echo "brew bundle: some {{ .machine }} entries failed"
+exit 0
