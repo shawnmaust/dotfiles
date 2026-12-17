@@ -1,0 +1,8 @@
+{{ if eq .machine "work" -}}
+#!/bin/bash
+# Xcode (from mas) blocks its tools until the license is accepted as root
+if [ -d /Applications/Xcode.app ] && ! xcodebuild -license check >/dev/null 2>&1; then
+  echo "Accepting the Xcode license (needs your password)"
+  sudo xcodebuild -license accept
+fi
+{{ end -}}
