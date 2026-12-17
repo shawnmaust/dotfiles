@@ -4,7 +4,8 @@
 [ -d "$HOME/pco-box" ] && exit 0
 
 mkdir -p "$HOME/Code"
-if ! ssh -o BatchMode=yes -o ConnectTimeout=5 -T git@github.com 2>&1 | grep -q "successfully authenticated"; then
+# accept-new: a fresh Mac has no GitHub host key, and BatchMode can't prompt for it
+if ! ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 -T git@github.com 2>&1 | grep -q "successfully authenticated"; then
   echo "GitHub SSH not set up yet; skipping pco-box clone. Re-run chezmoi apply once it is."
   exit 0
 fi
