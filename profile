@@ -1,6 +1,6 @@
 
 export CLICOLOR=1
-export EDITOR=vim
+export EDITOR=nvim
 export KEYTIMEOUT=1
 export LANG=en_US.UTF-8
 
