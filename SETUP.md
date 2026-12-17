@@ -58,11 +58,12 @@ Optionally switch this repo to SSH:
 
 ## 7. Work only
 
-1. With GitHub SSH working, run `chezmoi apply` again. It clones
-   `~/pco-box` and `~/Code/pco`.
-2. Open a new terminal, then:
+1. With GitHub SSH working, run `chezmoi apply` again. It clones `~/pco-box`.
+2. `pco` (v2) comes pre-installed at `/usr/local/bin/pco`. Open a new
+   terminal, then:
    ```sh
    pco aws-config
+   pco aws-login
    box install
    ```
    `box install` asks for your password and edits `/etc/hosts`.
