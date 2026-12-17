@@ -12,7 +12,6 @@ GITCLONE="git clone --depth=1"
 rm -rf \
   "$DOTCONFIG/nvim/init.vim" \
   "$DOTLOCAL" \
-  "$HOME/.bashrc" \
   "$HOME/.gitconfig" \
   "$HOME/.gitignore" \
   "$HOME/.profile" \
@@ -32,7 +31,6 @@ mkdir -p \
 
 # Symlink files
 
-ln -s "$DOTFILES/bashrc" "$HOME/.bashrc"
 ln -s "$DOTFILES/emacs.d/init.el" "$HOME/.emacs.d/init.el"
 ln -s "$DOTFILES/gitconfig" "$HOME/.gitconfig"
 ln -s "$DOTFILES/gitignore" "$HOME/.gitignore"
