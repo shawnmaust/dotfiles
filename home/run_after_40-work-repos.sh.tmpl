@@ -1,0 +1,14 @@
+{{ if eq .machine "work" -}}
+#!/bin/bash
+# Runs on every apply until both repos exist, since cloning needs GitHub SSH set up first
+[ -d "$HOME/pco-box" ] && [ -d "$HOME/Code/pco" ] && exit 0
+
+mkdir -p "$HOME/Code"
+if ! ssh -o BatchMode=yes -o ConnectTimeout=5 -T git@github.com 2>&1 | grep -q "successfully authenticated"; then
+  echo "GitHub SSH not set up yet; skipping pco-box and pco clones. Re-run chezmoi apply once it is."
+  exit 0
+fi
+
+[ -d "$HOME/pco-box" ] || git clone git@github.com:planningcenter/pco-box "$HOME/pco-box"
+[ -d "$HOME/Code/pco" ] || git clone git@github.com:ministrycentered/pco.git "$HOME/Code/pco"
+{{ end -}}
