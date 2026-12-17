@@ -8,6 +8,7 @@ brew "chezmoi"
 brew "diff-so-fancy" # git add -p
 brew "difftastic"    # git diff
 brew "direnv"
+brew "entr"
 brew "fd"
 brew "fzf"
 brew "gh"
