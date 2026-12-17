@@ -59,7 +59,9 @@ PS1='
 %F{blue}%~$(git_prompt)
 %F{244}%# %F{reset}'
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+export PATH="$HOME/.local/bin:$PATH"
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
+# cloud-agent shell completion
+command -v cloud-agent >/dev/null 2>&1 && eval "$(cloud-agent completion print zsh)"

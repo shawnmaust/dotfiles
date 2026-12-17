@@ -4,3 +4,7 @@ Thumbs.db
 ._*
 node_modules
 Desktop.ini
+.claude
+keys
+
+**/.claude/settings.local.json

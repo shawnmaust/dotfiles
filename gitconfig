@@ -6,35 +6,72 @@
   s = status
   co = checkout
   cob = checkout -b
+  cof = "!git checkout $(git branch | fzf | sed 's/^..//')"
   amend = commit --amend
   fix = commit --fixup
+  find = log --all -S
   fpush = push --force-with-lease
   hreset = reset --hard
   rbl = rebase -i - # rebase on last
   rbm = rebase -i main # rebase on main
-  mgs = co staging && git pull && git merge -
-  push = push --set-upstream origin $(git_current_branch)
+  rba = rebase --abort
+  rbc = rebase --continue
   df = diff --color --color-words --abbrev
+  diff- = diff HEAD~
   lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --
   fixup = "!git log origin/main..HEAD -n 20 --pretty=format:'%h %s' --no-merges | fzf | cut -c -7 | xargs -o git commit --fixup"
   cleanup = "!git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
+
+[branch]
+  sort = -committerdate
 
 [color]
   branch = auto
   diff = auto
   status = auto
+  ui = true
+
+[column]
+  ui = auto
+
+[commit]
+  verbose = true
 
 [core]
   excludesfile = ~/.gitignore
-  editor = vim
 
 [diff]
-  compactionHeuristic = true
+  external = difft
+  tool = difftastic
+  algorithm = histogram
+  colorMoved = plain
+  mnemonicPrefix = true
   rename = copy
-  check = true
+
+[difftool "difftastic"]
+  # See `man git-difftool` for a description of MERGED, LOCAL and REMOTE.
+  cmd = difft "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
+
+[difftool]
+  prompt = false
+
+[interactive]
+  diffFilter = diff-so-fancy --patch
+
+[fetch]
+  prune = true
+  pruneTags = true
+  all = true
+
+[init]
+  defaultBranch = main
+
+[help]
+  autocorrect = prompt
 
 [pager]
   color = true
+  difftool = true
 
 [push]
   default = simple
@@ -43,18 +80,22 @@
 [pull]
   rebase = true
 
-[commit]
-  verbose = true
-
 [rebase]
   autosquash = true
-  updateRefs = true
-
-[help]
-  autocorrect = 1
+  autoStash = true
 
 [filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+
+[tag]
+  sort = version:refname
+
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential

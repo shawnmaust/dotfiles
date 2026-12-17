@@ -10,44 +10,25 @@ alias ls='ls -h'
 alias df='df -h'
 alias du='du -h'
 
-# Apps
-alias o='open'
-
 # Bundle
 alias be='bundle exec'
 
 # Directories
-alias home='cd ~'
-alias root='cd /'
 alias ..='cd ..'
 alias ...='cd ..; cd ..'
-alias ....='cd ..; cd ..; cd ..'
 
 # Vim
 alias vi='nvim'
 alias vim='nvim'
 
-# Yalc
+# Worktrunk
+alias wts='wt switch'
+alias wtc='wt switch --create'
 
-# yalc update people
-alias yup='yarn run build && yalc publish && cd ../people && yalc update && bin/webpack; cd -'
+alias nuke="bundle && rm -rf tmp/cache && rm -rf ./node_modules; rm -rf .yalc; rm yalc.lock; rm -rf public/packs/ && rm -rf public/assets/ && yarn && box restart-app; yarn build:css; yarn start"
 
 # Products
-
 alias people='cd ~/Code/people'
-alias accounts='cd ~/Code/accounts'
-alias tapestry='cd ~/Code/tapestry-react'
 
-# Cloudbox
-alias cloud='pco cloud-box'
-
-# Brew
-unalias brew 2>/dev/null
-brew_user=$(stat -f "%Su" $(which brew))
-alias brew='sudo -Hu '$brew_user' brew'
-
-# `ls` after `cd`
-function cd {
-  builtin cd "$@" && ls
-}
-
+# Pretty print $PATH in precedence order
+alias path='echo $PATH | tr -s ":" "\n" | awk "{print NR \": \" \$0}"'
