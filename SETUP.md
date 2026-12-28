@@ -6,8 +6,8 @@
 - Copy these from `~/.claude` (Claude Code config isn't managed here):
   - `CLAUDE.md`, `RTK.md`, `settings.json`
   - `skills/` (skip `skills/synced/`), `hooks/`, `output-styles/`
-  - Optional: `projects/*/memory/` folders. They're keyed by path, so they only
-    match if repos live at the same paths on the new Mac.
+  - Optional: `projects/` (for the `*/memory/` folders). Copy it to
+    `~/old-claude-projects` on the new Mac; step 6 moves the memories in.
 - Copy `~/.profile.local` (untracked per-machine env vars).
 - Raycast: Settings → Advanced → Export.
 - Work, optional: `box export-data-dump --dump-name <name>` to keep local data.
@@ -56,6 +56,23 @@ Optionally switch this repo to SSH:
 ## 6. Copy in
 
 - The `~/.claude` files from step 1.
+- Claude memories, if you copied `projects/`. Each folder is named after the
+  repo's full path (`/Users/<name>/Code/people` → `-Users-<name>-Code-people`),
+  so rename them and fix paths inside when the home folder changes. Set `OLD`
+  and `NEW` to the old and new Mac's usernames (`ls /Users` on each):
+  ```sh
+  OLD=olduser NEW=newuser
+  for d in ~/old-claude-projects/-Users-$OLD-*/memory; do
+    p=$(basename "$(dirname "$d")")
+    n="${p/-Users-$OLD-/-Users-$NEW-}"
+    mkdir -p ~/.claude/projects/"$n" && cp -R "$d" ~/.claude/projects/"$n"/
+  done
+  grep -rl "/Users/$OLD" ~/.claude/projects ~/.claude/settings.json |
+    xargs sed -i '' "s#/Users/$OLD#/Users/$NEW#g"
+  ```
+  With the same username, skip the renaming and copy the `memory/` folders as
+  they are. A repo at a different path relative to home needs its folder
+  renamed by hand.
 - `~/.profile.local`
 - Raycast: import the export from step 1.
 
